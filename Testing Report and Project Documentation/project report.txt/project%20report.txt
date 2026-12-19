@@ -1,0 +1,14 @@
+Project Title: AWS Movie Magic – Smart Movie Ticket Booking System
+1. Abstract & Architecture Overview:
+AWS Movie Magic is a cloud-native movie ticket booking web application built using Python (Flask) and deployed on Amazon Web Services (AWS). Users can register, log in, browse movies, and book tickets in real time while receiving instant email confirmations.
+• Compute: Deployed on an AWS EC2 Ubuntu instance (t3.micro) using Gunicorn WSGI server on Port 80 (http://13.236.91.206).
+• Database: Amazon DynamoDB (NoSQL) stores data across three tables: Users (Partition Key: email), Movies (Partition Key: id), and Bookings (Partition Key: booking_id).
+• Notifications: Amazon SNS (MovieTicketBooking Standard Topic) sends automated ticket confirmation emails upon booking.
+• Security: AWS IAM Role (MovieMagicEC2Role) attached to the EC2 instance grants secure, keyless access to DynamoDB and SNS via Boto3.
+2. End-to-End Test Cases & Results:
+• TC-01 User Registration: Registered a new user via /register. Verified item creation in DynamoDB Users table. -> PASS
+• TC-02 User Authentication: Logged in via /login with registered credentials. Verified session creation and redirect to /home. -> PASS
+• TC-03 Movie Listing: Scanned DynamoDB Movies table and displayed available movies (Kalki 2898 AD, Pushpa 2: The Rule, Hi Nanna, Devara: Part 1). -> PASS
+• TC-04 Ticket Booking & Database Storage: Selected seats (A1, A2) and confirmed booking. Verified new record in DynamoDB Bookings table with generated booking_id. -> PASS
+• TC-05 SNS Email Notification: Triggered sns.publish() on booking confirmation. Verified receipt of "AWS Movie Magic - Ticket Confirmed!" email in Gmail. -> PASS
+• TC-06 Cloud Deployment: Accessed live application via EC2 Public IP (http://13.236.91.206) with Security Group Port 80 open. -> PASS
